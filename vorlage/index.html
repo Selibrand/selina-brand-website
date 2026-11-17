@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adventskalender: deine Vorlage für die Airline — Seli &amp; Meadow</title>
+<meta name="description" content="24 Tage, 24 Airlines, ein Weihnachtswunsch: Hier findest du jeden Tag die fertige Nachricht an die Airline. Kopieren, Namen einsetzen, abschicken.">
+<link rel="canonical" href="https://selina-brand.com/vorlage/">
+<meta name="theme-color" content="#FEF8F0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="24 Tage, 24 Airlines, ein Weihnachtswunsch">
+<meta property="og:description" content="Die fertige Nachricht an die Airline des Tages. Kopieren, Namen einsetzen, abschicken.">
+<meta property="og:image" content="https://selina-brand.com/assets/media/seli-meadow-flugzeug.jpg">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+.schritte-3{display:grid;gap:12px;margin:30px auto 0;padding:0;list-style:none;max-width:680px;text-align:left}
+@media(min-width:720px){.schritte-3{grid-template-columns:repeat(3,1fr)}}
+.schritt3{display:flex;gap:12px;align-items:flex-start;background:var(--weiss);border-radius:var(--rund-m);padding:16px;box-shadow:var(--schatten-s);font-weight:700;line-height:1.4}
+.schritt3 b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--himbeere);color:var(--weiss);font-family:var(--titel)}
+.tuer-karte{background:var(--weiss);border-radius:var(--rund-l);padding:clamp(20px,4vw,36px);box-shadow:var(--schatten-m);scroll-margin-top:calc(var(--kopf) + 16px)}
+.tuer-karte h2{color:var(--himbeere)}
+.mailtext{background:var(--peach-hell);border-radius:var(--rund-m);padding:clamp(16px,3vw,24px);margin:20px 0 22px;font-size:.98rem;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.mailtext strong{display:block;margin-bottom:12px}
+.hinweis{color:var(--text-weich);font-size:.95rem;margin:16px 0 0}
+.gesperrt-karte{background:var(--peach-hell);border-radius:var(--rund-l);padding:clamp(24px,5vw,44px);text-align:center}
+.tueren{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:22px}
+@media(min-width:620px){.tueren{grid-template-columns:repeat(6,1fr);gap:12px}}
+.tuer{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px;
+  border:2px dashed rgba(176,38,94,.4);border-radius:var(--rund-m);background:var(--weiss);color:var(--himbeere);cursor:pointer;
+  font-family:var(--text-schrift);transition:background .16s ease,transform .16s ease}
+.tuer:hover{background:var(--rose);transform:translateY(-2px)}
+.tuer .zahl{font-family:var(--titel);font-weight:800;font-size:1.6rem;line-height:1}
+.tuer .name{font-size:.66rem;font-weight:700;line-height:1.15;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tuer[aria-current="true"]{background:var(--himbeere);border-color:var(--himbeere);border-style:solid;color:var(--weiss)}
+.tuer[disabled]{cursor:not-allowed;color:var(--text-weich);border-color:var(--linie);opacity:.65;transform:none;background:var(--weiss)}
+.schloss{width:15px;height:15px}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="huelle kopf-inhalt">
+    <a class="marke" href="/">Seli &amp; Meadow</a>
+    <div class="kopf-rechts"><a class="zurueck" href="/petition/">Zur Petition</a></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero flaeche-rose mitte">
+    <div class="huelle eng">
+      <span class="ueberschrift-klein">Adventskalender</span>
+      <h1>24 Tage, 24 Airlines, ein Weihnachtswunsch</h1>
+      <p class="lead">Jeden Tag schreiben wir gemeinsam eine Airline an und bitten sie, auch große Hunde in die Kabine zu lassen. Hier findest du die fertige Nachricht.</p>
+      <ol class="schritte-3">
+        <li class="schritt3"><b>1</b><span>Text kopieren</span></li>
+        <li class="schritt3"><b>2</b><span>Deinen Namen einsetzen</span></li>
+        <li class="schritt3"><b>3</b><span>Im Formular der Airline einfügen und abschicken</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="huelle eng">
+      <div id="karte" class="tuer-karte" aria-live="polite">
+        <noscript><p>Bitte JavaScript einschalten, damit die Vorlage angezeigt wird.</p></noscript>
+      </div>
+
+      <div id="alle" hidden style="margin-top:56px">
+        <h2>Alle Türchen</h2>
+        <p class="lead">Du hast ein Türchen verpasst? Kein Problem, alle geöffneten Vorlagen funktionieren weiterhin.</p>
+        <div class="tueren" id="tueren"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="flaeche-weiss mitte schmal">
+    <div class="huelle eng">
+      <h2>Fliegen darf kein Entweder-oder sein.</h2>
+      <p class="lead">Unterschreib auch die Petition, damit große Hunde nicht mehr in den Frachtraum müssen.</p>
+      <div class="knopf-reihe mitte" style="margin-top:22px">
+        <a class="knopf knopf--voll" href="https://c.org/bmcVCWpcvz" target="_blank" rel="noopener">Petition unterschreiben</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss mitte">
+  <div class="huelle">
+    <span class="marke">Seli &amp; Meadow</span>
+    <p class="spruch">Die Welt ist besser mit Hund.</p>
+    <nav aria-label="Rechtliches">
+      <a href="/impressum/">Impressum</a>
+      <a href="/datenschutz/">Datenschutz</a>
+    </nav>
+    <a class="mail" href="mailto:social-media@selina-brand.de">social-media@selina-brand.de</a>
+  </div>
+</footer>
+
+<script type="application/json" id="vorlagen">[{"n": 1, "airline": "Lufthansa", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Lufthansa-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.lufthansa.com/de/en/Feedback"}, {"n": 2, "airline": "Brussels Airlines", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Brussels Airlines-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.brusselsairlines.com/ca/en/contact/feedback"}, {"n": 3, "airline": "Eurowings", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Eurowings-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.eurowings.com/de/informieren/ueber-uns/unternehmen/kontakt-kundenservice.html"}, {"n": 4, "airline": "Croatia Airlines", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Croatia Airlines-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine, allerdings nur zwei Tiere pro Flug. Größere Hunde müssen in den Frachtraum oder zu Hause bleiben. Dabei möchten viele gerade im Urlaub ihren Hund dabeihaben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.croatiaairlines.com/Claim"}, {"n": 5, "airline": "Condor", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Condor-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben. Dabei möchten viele gerade im Urlaub ihren Hund dabeihaben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.condor.com/kontakt"}, {"n": 6, "airline": "KLM", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes KLM-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.klm.de/contact/refund-compensation/complaint"}, {"n": 7, "airline": "LOT Polish Airlines", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes LOT Polish Airlines-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.lot.com/de/de/help-center/contact/forms/opinion"}, {"n": 8, "airline": "SWISS", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes SWISS-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.swiss.com/de/de/customer-support/contact-us/feedback-past-flight"}, {"n": 9, "airline": "Austrian Airlines", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Austrian Airlines-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.austrian.com/feedback"}, {"n": 10, "airline": "Finnair", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Finnair-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen meist nur zwei Tiere pro Flug in die Kabine, bis 8 Kilo mit Tasche. Größere Hunde müssen in den Frachtraum.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.finnair.com/en/customer-care-and-contact-information/contact-and-request-forms/feedback-and-compensation"}, {"n": 11, "airline": "Turkish Airlines", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Turkish Airlines-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.turkishairlines.com/en-tr/any-questions/feedback-form/"}, {"n": 12, "airline": "Iberia", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Iberia-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.iberia.com/us/customer-services/"}, {"n": 13, "airline": "Air France", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Air France-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://wwws.airfrance.de/contact"}, {"n": 14, "airline": "SAS", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes SAS-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.flysas.com/en/customer-service/contact/forms"}, {"n": 15, "airline": "Discover Airlines", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Discover Airlines-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben. Dabei möchten viele gerade im Urlaub ihren Hund dabeihaben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.discover-airlines.com/de/de/my-bookings/manage/customer-service/contact-form/other-concerns"}, {"n": 16, "airline": "Corendon Airlines", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Corendon Airlines-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.corendonairlines.com/support-center/contact/customer-contact-form"}, {"n": 17, "airline": "Aegean Airlines", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Aegean Airlines-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben. Auf die griechischen Inseln kommen sie oft nur mit der Fähre.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://en.aegeanair.com/contact/Form/"}, {"n": 18, "airline": "Vueling", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Vueling-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde schon bis 10 Kilo in die Kabine, mehr als bei den meisten Airlines. Vielen Dank dafür! Größere Hunde müssen aber in den Frachtraum.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://help.vueling.com"}, {"n": 19, "airline": "SunExpress", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes SunExpress-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine, anmelden kann man sie nur per Telefon. Eine Online-Anmeldung wäre ein schöner erster Schritt. Größere Hunde müssen aber in den Frachtraum.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.sunexpress.com/de/information/zusaetzliche-services/kundenservice/"}, {"n": 20, "airline": "Norwegian", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Norwegian-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.norwegian.com/en/help-contact/claims/"}, {"n": 21, "airline": "Edelweiss", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Edelweiss-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.flyedelweiss.com/us/en/customer-service/contact-form.html"}, {"n": 22, "airline": "TAP Air Portugal", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes TAP Air Portugal-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde bis 8 Kilo mit Tasche in die Kabine. Ein guter Anfang! Größere Hunde müssen aber in den Frachtraum oder zu Hause bleiben.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://www.flytap.com/en-pt/support/talk-to-us"}, {"n": 23, "airline": "Air Europa", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes Air Europa-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nBei Ihnen dürfen Hunde schon bis 10 Kilo in die Kabine, mehr als bei den meisten Airlines. Vielen Dank dafür! Größere Hunde müssen aber in den Frachtraum.\n\nMein Wunsch: keine Hundeflüge, keine extra Bereiche. Die Tierplätze, die es pro Flug schon gibt, sollen auch größeren Hunden offenstehen, zum Beispiel mit eigenem Sitzplatz. ITA Airways zeigt, dass das funktioniert.\n\nBitte unterstützen Sie dafür unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und eine schöne Adventszeit!\n[Dein Name]", "formUrl": "https://customerservice.aireuropa.com"}, {"n": 24, "airline": "ITA Airways", "subject": "Mein Weihnachtswunsch: Hunde in der Kabine, auch die großen", "body": "Liebes ITA Airways-Team,\n\nReisen mit Hund liegt mir am Herzen, deshalb schreibe ich Ihnen.\n\nMit „Large Dog On Board“ dürfen bei Ihnen auf ausgewählten Flügen in Italien Hunde bis 30 Kilo in die Kabine. Vielen Dank, Sie zeigen, dass es funktioniert!\n\nMein Wunsch: Bitte bieten Sie das auf mehr Strecken an, auch auf internationalen Flügen.\n\nUnd bitte unterstützen Sie unsere Petition:\nhttps://c.org/bmcVCWpcvz\n\nFliegen darf kein Entweder-oder sein.\n\nVielen Dank und frohe Weihnachten!\n[Dein Name]", "formUrl": "https://www.ita-airways.com/be/it/help-and-contact"}]</script>
+<script>
+(function () {
+  "use strict";
+  var V = JSON.parse(document.getElementById("vorlagen").textContent);
+  var PETITION = "https://c.org/bmcVCWpcvz";
+  var karte = document.getElementById("karte");
+  var SCHLOSS = '<svg class="schloss" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+
+  /* Welches Türchen ist heute offen? Deutsche Zeit. 0 = vor dem 1. Dezember 2026 */
+  function offenBis() {
+    var t = {};
+    try {
+      new Intl.DateTimeFormat("de-DE", { timeZone: "Europe/Berlin", year: "numeric", month: "numeric", day: "numeric" })
+        .formatToParts(new Date()).forEach(function (p) { t[p.type] = Number(p.value); });
+    } catch (x) { var d = new Date(); t = { year: d.getFullYear(), month: d.getMonth() + 1, day: d.getDate() }; }
+    if (t.year > 2026) return 24;
+    if (t.year < 2026 || t.month < 12) return 0;
+    return Math.min(t.day, 24);
+  }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function meldung(text) {
+    var m = document.querySelector(".meldung");
+    if (!m) { m = el("div", "meldung"); m.setAttribute("role", "status"); document.body.appendChild(m); }
+    m.textContent = text;
+    m.classList.add("zeigen");
+    clearTimeout(m._zeit);
+    m._zeit = setTimeout(function () { m.classList.remove("zeigen"); }, 2400);
+  }
+
+  function kopieren(text, knopf) {
+    function ok() {
+      knopf.textContent = "Kopiert ✓";
+      meldung("Text kopiert. Jetzt deinen Namen einsetzen!");
+      setTimeout(function () { knopf.textContent = "Text kopieren"; }, 2600);
+    }
+    function ersatz() {
+      var f = document.createElement("textarea");
+      f.value = text; f.setAttribute("readonly", "");
+      f.style.position = "fixed"; f.style.opacity = "0";
+      document.body.appendChild(f); f.select();
+      try { document.execCommand("copy"); ok(); } catch (x) { meldung("Bitte den Text von Hand markieren und kopieren."); }
+      document.body.removeChild(f);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, ersatz);
+    else ersatz();
+  }
+
+  var offen = new URLSearchParams(location.search).has("alle") ? 24 : offenBis();
+  var hash = Number((location.hash || "").replace("#", ""));
+  var gewaehlt = hash >= 1 && hash <= offen ? hash : Math.max(offen, 1);
+
+  function zeigeKarte() {
+    karte.innerHTML = "";
+    if (offen === 0) {
+      karte.className = "gesperrt-karte";
+      karte.insertAdjacentHTML("beforeend", '<div style="color:var(--himbeere)">' + SCHLOSS.replace('class="schloss"', 'style="width:34px;height:34px;margin:0 auto"') + "</div>");
+      karte.appendChild(el("h2", null, "Am 1. Dezember öffnet sich das erste Türchen")).style.cssText = "color:var(--himbeere);margin-top:14px";
+      karte.appendChild(el("p", "lead", "Bis dahin kannst du schon die Petition unterschreiben.")).style.margin = "0 auto";
+      var r = el("div", "knopf-reihe mitte"); r.style.marginTop = "22px";
+      var a = el("a", "knopf knopf--voll", "Petition unterschreiben");
+      a.href = PETITION; a.target = "_blank"; a.rel = "noopener";
+      r.appendChild(a); karte.appendChild(r);
+      return;
+    }
+    var v = V[gewaehlt - 1];
+    karte.className = "tuer-karte";
+    karte.appendChild(el("span", "ueberschrift-klein", (gewaehlt === offen ? "Heutiges Türchen · " : "Türchen · ") + v.n + ". Dezember"));
+    karte.appendChild(el("h2", null, "Türchen " + v.n + ": " + v.airline));
+    var box = el("div", "mailtext");
+    box.appendChild(el("strong", null, "Betreff: " + v.subject));
+    box.appendChild(document.createTextNode(v.body));
+    karte.appendChild(box);
+    var reihe = el("div", "knopf-reihe");
+    var k = el("button", "knopf knopf--voll", "Text kopieren");
+    k.type = "button";
+    k.addEventListener("click", function () { kopieren("Betreff: " + v.subject + "\n\n" + v.body, k); });
+    var f = el("a", "knopf knopf--rand", "Zum Formular von " + v.airline);
+    f.href = v.formUrl; f.target = "_blank"; f.rel = "noopener";
+    reihe.appendChild(k); reihe.appendChild(f);
+    karte.appendChild(reihe);
+    karte.appendChild(el("p", "hinweis", "Ersetze [Dein Name] durch deinen Namen. Danke, dass du mitmachst! 🐾"));
+  }
+
+  function zeigeTueren() {
+    if (offen === 0) return;
+    document.getElementById("alle").hidden = false;
+    var box = document.getElementById("tueren");
+    box.innerHTML = "";
+    V.forEach(function (x) {
+      var b = el("button", "tuer");
+      b.type = "button";
+      b.appendChild(el("span", "zahl", String(x.n)));
+      if (x.n > offen) {
+        b.disabled = true;
+        b.setAttribute("aria-label", "Türchen " + x.n + " öffnet am " + x.n + ". Dezember");
+        b.insertAdjacentHTML("beforeend", SCHLOSS);
+      } else {
+        b.setAttribute("aria-label", "Türchen " + x.n + ": " + x.airline);
+        b.appendChild(el("span", "name", x.airline));
+        if (x.n === gewaehlt) b.setAttribute("aria-current", "true");
+        b.addEventListener("click", function () {
+          gewaehlt = x.n;
+          history.replaceState(null, "", location.pathname + location.search + "#" + x.n);
+          zeigeKarte(); zeigeTueren();
+          karte.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      }
+      box.appendChild(b);
+    });
+  }
+
+  zeigeKarte();
+  zeigeTueren();
+})();
+</script>
+</body>
+</html>
